@@ -2,6 +2,8 @@
 
 A dashboard for a dental clinic. The dentist manages patients and appointments, and each patient sees only their own visits.
 
+<a href="https://dental-dashboard-app.netlify.app"><img src="docs/open-demo.svg" alt="Open live demo" height="52"></a>
+
 **Live demo: [dental-dashboard-app.netlify.app](https://dental-dashboard-app.netlify.app)**
 
 ![The dentist's overview with income and appointments](docs/screenshots/admin.png)
