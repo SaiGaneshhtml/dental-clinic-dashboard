@@ -1,108 +1,55 @@
-# dental-clinic-dashboard
+# Dental clinic dashboard
 
-A frontend-only Dental Clinic Management Dashboard built with React, TypeScript, and Vite. Designed as a role-based single-page application where admins (dentists) manage patients and appointments, while patients can view their own records. 
----
-## 🌐 Live Demo
+A dashboard for a dental clinic. The dentist manages patients and appointments, and each patient sees only their own visits.
 
-👉 [View Live Application](https://dental-dashboard-app.netlify.app)
-<img width="1903" height="915" alt="image" src="https://github.com/user-attachments/assets/7e07ef0b-5670-4dd0-ae71-479dd364d7fa" />
+**Live demo: [dental-dashboard-app.netlify.app](https://dental-dashboard-app.netlify.app)**
 
-## Features
+![The dentist's overview with income and appointments](docs/screenshots/admin.png)
 
-### Admin (Dentist)
-- View, add, edit, and delete patient records
-- Manage appointments and incidents per patient
-- Record post-appointment details: treatment cost, status, and file attachments
-- Monthly/weekly calendar view of all scheduled appointments
-- Dashboard with KPIs — upcoming appointments, total revenue, and treatment status breakdown
+| Sign in | Calendar | A patient's own page |
+|---|---|---|
+| ![Sign-in page](docs/screenshots/login.png) | ![Monthly calendar](docs/screenshots/calendar.png) | ![Patient dashboard](docs/screenshots/patient.png) |
 
-### Patient
-- View personal profile
-- See upcoming appointments
-- Access full appointment history including costs and uploaded files
+## Sign in to the demo
 
----
+| Who | Email | Password |
+|---|---|---|
+| Dentist | `admin@entnt.in` | `admin123` |
+| Patient | `sai@123` | `patient123@` |
 
-## Tech Stack
+These are sample accounts. All data stays in your own browser.
 
-| Layer | Technology |
-|---|---|
-| UI Library | React (functional components + hooks) |
-| Language | TypeScript |
-| Build Tool | Vite |
-| Routing | React Router |
-| State Management | React Context API (`AuthContext`, `DataContext`) |
-| Styling | TailwindCSS |
-| Persistence | `localStorage` (simulated backend) |
+## What it does
 
----
+**Dentist:** add, edit and delete patients, plan appointments, record treatment, cost, status and files, see everything on a calendar, and follow income and next appointments.
 
-## Getting Started
+**Patient:** see their own details, coming appointments, and past visits with costs and files.
 
-### Prerequisites
-- Node.js (v18+ recommended)
-- npm
+## Run it
 
-### Installation
+You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
-# Clone the repository
-git clone <your-repo-url>
-
-# Navigate into the project
+git clone https://github.com/SaiGaneshhtml/dental-clinic-dashboard.git
 cd dental-clinic-dashboard
-
-# Install dependencies
 npm install
-
-# Start the development server
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
-The app will be available at `http://localhost:5173`.
+## How it is built
 
----
+React 19, TypeScript, Vite, React Router and Tailwind CSS. There is no server.
 
-## Login Credentials
+| Where | What it holds |
+|---|---|
+| [`src/contexts/AuthContext.tsx`](src/contexts/AuthContext.tsx) | Who is signed in, and their role |
+| [`src/contexts/DataContext.tsx`](src/contexts/DataContext.tsx) | Patients and appointments: add, change, delete, save |
+| [`src/utils/localStorage.ts`](src/utils/localStorage.ts) | Reading and writing in the browser |
+| [`src/components/auth/ProtectedRoute.tsx`](src/components/auth/ProtectedRoute.tsx) | Keeps patients out of the dentist's pages |
+| [`src/pages`](src/pages) | One file per page |
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@entnt.in` | `admin123` |
-| Patient | `sai@entnt.in` | `patient123` |
+**Why React Context and not Redux?** There is one session and two lists, which Context handles without extra code.
 
----
+**What a real clinic would need:** a server. Here the sign-in check runs in the browser, which is fine for a demo but does not protect real patient data.
 
-## Project Structure
-
-```
-src/
-├── components/       # Reusable UI components
-├── context/
-│   ├── AuthContext   # Handles login session and role
-│   └── DataContext   # CRUD operations and localStorage access
-├── pages/            # Route-level page components
-├── data/             # Seed/mock data and user definitions
-└── main.tsx
-```
-
----
-
-## Architecture Notes
-
-**State Management — Context API over Redux**
-The app's state is straightforward: a user session and a set of CRUD operations over patients and incidents. Context API handles this cleanly without the overhead of Redux.
-
-**Data Persistence — localStorage**
-`DataContext` abstracts all `localStorage` reads and writes, acting as a lightweight service layer. UI components never interact with storage directly.
-
-**File Uploads**
-Files are handled via `URL.createObjectURL`, producing Blob URLs that allow realistic in-browser preview and download without any backend storage.
-
-**Role-Based Access**
-Routes and UI elements are conditionally rendered based on the authenticated user's role from `AuthContext`. Patients can only see their own data.
-
----
-
-## License
-
-This project was built as a technical assignment and is intended for demonstration purposes.
+Built as a technical assignment by [Sai Ganesh Dinavahi](https://saiganesh-dinavahi.netlify.app).
