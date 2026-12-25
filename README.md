@@ -78,4 +78,4 @@ npm test           # 47 tests
 
 The tests build 240 sample clinic days and check that none of them breaks a booking rule.
 
-React 19, TypeScript, Tailwind CSS, React Router, Vite and Vitest. Built by [Sai Ganesh Dinavahi](https://saiganesh-dinavahi.netlify.app).
+React 19, TypeScript, Tailwind CSS, React Router, Vite and Vitest. Built by [Sai Ganesh Dinavahi](https://saiganesh-dinavahi.netlify.app). It started from an early clinic dashboard by [sandeep26-11](https://github.com/sandeep26-11), and I redesigned and rebuilt it as Gapless.
